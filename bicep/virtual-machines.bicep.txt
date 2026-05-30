@@ -1,0 +1,54 @@
+param environment string = 'dev'
+param location string = 'eastus'
+param vmSize string = 'Standard_B2s'
+
+resource windowsVM 'Microsoft.Compute/virtualMachines@2021-03-01' = {
+  name: 'vm-windows-${environment}'
+  location: location
+  properties: {
+    hardwareProfile: {
+      vmSize: vmSize
+    }
+    osProfile: {
+      computerName: 'winvm'
+      adminUsername: 'azureuser'
+      adminPassword: 'P@ssw0rd1234!'
+    }
+    storageProfile: {
+      imageReference: {
+        publisher: 'MicrosoftWindowsServer'
+        offer: 'WindowsServer'
+        sku: '2019-Datacenter'
+        version: 'latest'
+      }
+    }
+  }
+}
+
+resource linuxVM 'Microsoft.Compute/virtualMachines@2021-03-01' = {
+  name: 'vm-linux-${environment}'
+  location: location
+  properties: {
+    hardwareProfile: {
+      vmSize: vmSize
+    }
+    osProfile: {
+      computerName: 'linuxvm'
+      adminUsername: 'azureuser'
+      linuxConfiguration: {
+        disablePasswordAuthentication: false
+      }
+    }
+    storageProfile: {
+      imageReference: {
+        publisher: 'Canonical'
+        offer: 'UbuntuServer'
+        sku: '18.04-LTS'
+        version: 'latest'
+      }
+    }
+  }
+}
+
+output windowsVMId string = windowsVM.id
+output linuxVMId string = linuxVM.id
