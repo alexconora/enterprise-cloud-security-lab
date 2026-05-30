@@ -1,0 +1,1 @@
+define("Microsoft_AAD_IAM/SecurityCopilot/Agent/CreateAgentStrings.resjson",{CreateAgentStrings:{pendingStartAgentDescription:"The agent is starting its first run.",pendingStartAgentTitle:"Starting agent",successStartAgentDescription:"The agent successfully started",successStartAgentTitle:"Agent started"}});

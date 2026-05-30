@@ -1,0 +1,1 @@
+define("Microsoft_AAD_IAM/Shared/Copyable/CopyStrings.resjson",{CopyStrings:{copied:"Copied",copy:"Copy",copyToClipboard:"Copy to clipboard"}});
